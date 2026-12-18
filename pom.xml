@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  pom.xml = "Project Object Model" : la fiche d'identité et la recette de construction du projet.
+  Maven lit ce fichier pour savoir QUOI construire, AVEC QUELLES bibliothèques et COMMENT.
+  Un fichier XML est une suite de balises <nom>valeur</nom> imbriquées les unes dans les autres,
+  comme des dossiers dans des dossiers. Ce texte entre <!- - et - -> est un commentaire : Maven l'ignore.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+  <!-- Version du format de ce fichier. Toujours 4.0.0, ne pas modifier. -->
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- 1. IDENTITÉ DU PROJET : ces trois valeurs identifient le projet de façon unique. -->
+  <groupId>com.exemple</groupId>              <!-- l'organisation (souvent un nom de domaine à l'envers) -->
+  <artifactId>demo-maven-distant</artifactId> <!-- le nom du projet -->
+  <version>1.0.0-SNAPSHOT</version>           <!-- sa version ; SNAPSHOT = « en cours de développement » -->
+  <packaging>jar</packaging>                  <!-- ce qu'on fabrique : un fichier .jar exécutable -->
+
+  <name>Démo Maven - dépôt distant</name>
+
+  <!-- 2. RÉGLAGES : des variables réutilisées plus bas avec la syntaxe ${nom}. -->
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>             <!-- version de Java visée -->
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding> <!-- accents corrects -->
+    <junit.version>5.11.4</junit.version>
+  </properties>
+
+  <!-- 3. DÉPENDANCES : les bibliothèques dont le projet a besoin.
+       Maven les télécharge tout seul depuis Internet (le « dépôt central »). -->
+  <dependencies>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>${junit.version}</version>
+      <!-- scope test : utilisée seulement pour les tests, pas incluse dans le .jar final -->
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <!-- 4. CONSTRUCTION : les outils (plugins) utilisés pour compiler, tester et empaqueter. -->
+  <build>
+    <plugins>
+      <!-- Lance les tests (dossier src/test/java) ; si un test échoue, la construction échoue. -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.5.2</version>
+      </plugin>
+
+      <!-- Fabrique le .jar et indique quelle classe lancer avec « java -jar ». -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.4.2</version>
+        <configuration>
+          <archive>
+            <manifest>
+              <mainClass>com.exemple.Calculatrice</mainClass>
+            </manifest>
+          </archive>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

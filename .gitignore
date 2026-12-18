@@ -1,0 +1,7 @@
+# Résultats de construction de Maven : régénérés à chaque build, à ne pas versionner
+target/
+
+# Fichiers des éditeurs
+.idea/
+.vscode/
+*.iml
