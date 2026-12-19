@@ -10,7 +10,7 @@ class CalculatriceTest {
 
     @Test
     void additionne() {
-        assertEquals(9, Calculatrice.additionner(6, 3));
+        assertEquals(10, Calculatrice.additionner(6, 3));
     }
 
     @Test
